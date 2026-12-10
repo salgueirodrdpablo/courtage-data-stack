@@ -1,0 +1,116 @@
+version: 2
+
+sources:
+  - name: raw
+    description: >
+      Base FICTIVE ecrite par ingestion/charger_raw.py a partir du generateur
+      du portfolio courtage-qualite-donnees. Colonnes et valeurs telles quelles.
+    schema: raw
+    quoting:
+      identifier: true
+    tables:
+      - name: account
+        description: "Comptes (personnes et entreprises), 88 colonnes"
+        columns:
+          - name: Id
+            data_tests:
+              - not_null
+              - unique
+      - name: contact
+        description: "Contacts rattaches aux comptes"
+        columns:
+          - name: Id
+            data_tests:
+              - not_null
+              - unique
+      - name: opportunity
+        description: "Opportunites (affaires en cours)"
+        columns:
+          - name: Id
+            data_tests:
+              - not_null
+              - unique
+      - name: contract__c
+        description: "Polices d'assurance"
+        columns:
+          - name: Id
+            data_tests:
+              - not_null
+              - unique
+      - name: user
+        description: "Utilisateurs Salesforce (courtiers)"
+        columns:
+          - name: Id
+            data_tests:
+              - not_null
+              - unique
+      - name: recordtype
+        description: "Types d'enregistrement"
+        columns:
+          - name: Id
+            data_tests:
+              - not_null
+              - unique
+      - name: quote
+        description: "Devis"
+        columns:
+          - name: Id
+            data_tests:
+              - not_null
+              - unique
+      - name: event
+        description: "Rendez-vous"
+        columns:
+          - name: Id
+            data_tests:
+              - not_null
+              - unique
+      - name: task
+        description: "Taches (echeances, appels, clotures)"
+        columns:
+          - name: Id
+            data_tests:
+              - not_null
+              - unique
+      - name: lead
+        description: "Pistes"
+        columns:
+          - name: Id
+            data_tests:
+              - not_null
+              - unique
+      - name: accountpartner__c
+        description: "Liens entre comptes"
+        columns:
+          - name: Id
+            data_tests:
+              - not_null
+              - unique
+      - name: commission_price_book__c
+        description: "Bareme des commissions"
+        columns:
+          - name: Id
+            data_tests:
+              - not_null
+              - unique
+      - name: emailmessage
+        description: "E-mails"
+        columns:
+          - name: Id
+            data_tests:
+              - not_null
+              - unique
+      - name: emailmessagerelation
+        description: "Destinataires des e-mails"
+        columns:
+          - name: Id
+            data_tests:
+              - not_null
+              - unique
+      - name: taskrelation
+        description: "Taches partagees entre comptes"
+        columns:
+          - name: Id
+            data_tests:
+              - not_null
+              - unique

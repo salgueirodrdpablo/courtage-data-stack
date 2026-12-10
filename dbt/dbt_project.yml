@@ -1,0 +1,28 @@
+# Projet dbt : courtage (base fictive, entrepot DuckDB)
+name: courtage
+version: "0.1.0"
+config-version: 2
+profile: courtage
+
+model-paths: ["models"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+seed-paths: ["seeds"]
+analysis-paths: ["analyses"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+models:
+  courtage:
+    staging:
+      +schema: staging
+      +materialized: view
+    intermediate:
+      +schema: intermediate
+      +materialized: view
+    marts:
+      +schema: marts
+      +materialized: table
+
+flags:
+  send_anonymous_usage_stats: false   # pas de telemetrie envoyee a dbt Labs

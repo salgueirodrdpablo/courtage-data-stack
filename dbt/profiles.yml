@@ -1,0 +1,9 @@
+# Connexion dbt -> DuckDB. Le chemin est relatif au dossier dbt/ ;
+# il peut etre remplace par la variable DBT_DUCKDB_PATH (utile sous Docker).
+courtage:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('DBT_DUCKDB_PATH', '../data/entrepot.duckdb') }}"
+      threads: 4
