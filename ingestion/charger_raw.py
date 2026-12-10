@@ -3,7 +3,10 @@ charger_raw.py - Couche RAW (bronze) : base fictive -> DuckDB.
 
 Reutilise SANS LE MODIFIER le generateur du portfolio courtage-qualite-donnees
 (scripts/fictif/generer_extraction.py) et ecrit ses 15 objets tels quels
-dans le schema `raw` de DuckDB. Aucun typage ici : c'est le role de dbt (staging).
+dans le schema `raw` de DuckDB, TOUTES LES COLONNES EN TEXTE (VARCHAR).
+Le typage (dates, booleens, nombres) est le role de dbt (staging) : le schema
+raw ne depend ainsi jamais des donnees du jour (une colonne vide aujourd'hui
+et remplie demain garde le meme type).
 
     python ingestion/charger_raw.py
 
@@ -80,7 +83,9 @@ def main():
     for objet, df in donnees.items():
         table = objet.lower()
         con.register("df_source", df)
-        con.execute(f"CREATE OR REPLACE TABLE raw.{table} AS SELECT * FROM df_source")
+        # COLUMNS(*)::VARCHAR : chaque colonne convertie en texte, noms conserves
+        con.execute(f"CREATE OR REPLACE TABLE raw.{table} AS "
+                    "SELECT COLUMNS(*)::VARCHAR FROM df_source")
         con.unregister("df_source")
         n = con.execute(f"SELECT count(*) FROM raw.{table}").fetchone()[0]
         con.execute("INSERT INTO raw._chargement VALUES (?, ?, ?, ?, ?)",

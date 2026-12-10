@@ -1,0 +1,168 @@
+version: 2
+
+models:
+  - name: stg_account
+    description: "Comptes (personnes et entreprises), types."
+    data_tests:
+      - meme_nombre_de_lignes:
+          arguments:
+            comparer_a: source('raw', 'account')
+    columns:
+      - name: Id
+        data_tests:
+          - not_null
+          - unique
+  - name: stg_contact
+    description: "Contacts rattaches aux comptes, types."
+    data_tests:
+      - meme_nombre_de_lignes:
+          arguments:
+            comparer_a: source('raw', 'contact')
+    columns:
+      - name: Id
+        data_tests:
+          - not_null
+          - unique
+  - name: stg_opportunity
+    description: "Opportunites, types."
+    data_tests:
+      - meme_nombre_de_lignes:
+          arguments:
+            comparer_a: source('raw', 'opportunity')
+    columns:
+      - name: Id
+        data_tests:
+          - not_null
+          - unique
+  - name: stg_contract
+    description: "Polices d'assurance, types."
+    data_tests:
+      - meme_nombre_de_lignes:
+          arguments:
+            comparer_a: source('raw', 'contract__c')
+    columns:
+      - name: Id
+        data_tests:
+          - not_null
+          - unique
+  - name: stg_user
+    description: "Utilisateurs (courtiers), types."
+    data_tests:
+      - meme_nombre_de_lignes:
+          arguments:
+            comparer_a: source('raw', 'user')
+    columns:
+      - name: Id
+        data_tests:
+          - not_null
+          - unique
+  - name: stg_recordtype
+    description: "Types d'enregistrement, types."
+    data_tests:
+      - meme_nombre_de_lignes:
+          arguments:
+            comparer_a: source('raw', 'recordtype')
+    columns:
+      - name: Id
+        data_tests:
+          - not_null
+          - unique
+  - name: stg_quote
+    description: "Devis, types."
+    data_tests:
+      - meme_nombre_de_lignes:
+          arguments:
+            comparer_a: source('raw', 'quote')
+    columns:
+      - name: Id
+        data_tests:
+          - not_null
+          - unique
+  - name: stg_event
+    description: "Rendez-vous, types."
+    data_tests:
+      - meme_nombre_de_lignes:
+          arguments:
+            comparer_a: source('raw', 'event')
+    columns:
+      - name: Id
+        data_tests:
+          - not_null
+          - unique
+  - name: stg_task
+    description: "Taches (echeances, appels, clotures), types."
+    data_tests:
+      - meme_nombre_de_lignes:
+          arguments:
+            comparer_a: source('raw', 'task')
+    columns:
+      - name: Id
+        data_tests:
+          - not_null
+          - unique
+  - name: stg_lead
+    description: "Pistes, types."
+    data_tests:
+      - meme_nombre_de_lignes:
+          arguments:
+            comparer_a: source('raw', 'lead')
+    columns:
+      - name: Id
+        data_tests:
+          - not_null
+          - unique
+  - name: stg_accountpartner
+    description: "Liens entre comptes, types."
+    data_tests:
+      - meme_nombre_de_lignes:
+          arguments:
+            comparer_a: source('raw', 'accountpartner__c')
+    columns:
+      - name: Id
+        data_tests:
+          - not_null
+          - unique
+  - name: stg_commission_price_book
+    description: "Bareme des commissions, types."
+    data_tests:
+      - meme_nombre_de_lignes:
+          arguments:
+            comparer_a: source('raw', 'commission_price_book__c')
+    columns:
+      - name: Id
+        data_tests:
+          - not_null
+          - unique
+  - name: stg_emailmessage
+    description: "E-mails, types."
+    data_tests:
+      - meme_nombre_de_lignes:
+          arguments:
+            comparer_a: source('raw', 'emailmessage')
+    columns:
+      - name: Id
+        data_tests:
+          - not_null
+          - unique
+  - name: stg_emailmessagerelation
+    description: "Destinataires des e-mails, types."
+    data_tests:
+      - meme_nombre_de_lignes:
+          arguments:
+            comparer_a: source('raw', 'emailmessagerelation')
+    columns:
+      - name: Id
+        data_tests:
+          - not_null
+          - unique
+  - name: stg_taskrelation
+    description: "Taches partagees entre comptes, types."
+    data_tests:
+      - meme_nombre_de_lignes:
+          arguments:
+            comparer_a: source('raw', 'taskrelation')
+    columns:
+      - name: Id
+        data_tests:
+          - not_null
+          - unique
