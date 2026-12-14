@@ -1,0 +1,68 @@
+version: 2
+
+models:
+  - name: int_compte_reel
+    description: "Comptes reels (hors compagnies, tests, decedes, avant le 01.09.2023). = v_compte_reel"
+    columns:
+      - name: Id
+        data_tests: [not_null, unique]
+  - name: int_compte_perimetre
+    description: "Comptes reels aux 4 statuts de travail. = v_compte_perimetre"
+    columns:
+      - name: Id
+        data_tests: [not_null, unique]
+      - name: Statut_du_Compte__c
+        data_tests:
+          - accepted_values:
+              arguments:
+                # apostrophe doublee : dbt colle la valeur telle quelle entre ' '
+                values: ['Actif', 'Ne_pas_contacter', "À l''étranger", 'En négociation']
+  - name: int_compte_perimetre_suivi
+    description: "Perimetre sauf Ne_pas_contacter (population de Q18). = v_compte_perimetre_suivi"
+    columns:
+      - name: Id
+        data_tests: [not_null, unique]
+  - name: int_compte_perimetre_hors_negociation
+    description: "Perimetre sauf En negociation (population de Q12). = v_compte_perimetre_hors_negociation"
+    columns:
+      - name: Id
+        data_tests: [not_null, unique]
+  - name: int_police_evaluee
+    description: "Polices dont le compte est dans le perimetre. = v_police_evaluee"
+    columns:
+      - name: Id
+        data_tests:
+          - not_null
+          - unique
+          - relationships:
+              arguments:
+                to: ref('stg_contract')
+                field: Id
+  - name: int_tache_ouverte
+    description: "Taches non closes (liste d'exclusion des statuts clos). = v_tache_ouverte"
+    columns:
+      - name: Id
+        data_tests: [not_null, unique]
+  - name: int_echeance_compte
+    description: "Rattachement echeance ouverte -> compte, une ligne par voie. = v_q18_echeance_compte"
+    data_tests:
+      - combinaison_unique:
+          arguments:
+            colonnes: ['TaskId', 'AccountId', 'via']
+    columns:
+      - name: TaskId
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('int_tache_ouverte')
+                field: Id
+      - name: AccountId
+        data_tests: [not_null]
+  - name: int_comptes_lies
+    description: "Paires de comptes lies, dans les deux sens. = v_comptes_lies"
+    columns:
+      - name: compte_a
+        data_tests: [not_null]
+      - name: compte_b
+        data_tests: [not_null]
