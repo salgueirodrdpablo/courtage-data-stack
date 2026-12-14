@@ -114,3 +114,5 @@ sources:
             data_tests:
               - not_null
               - unique
+      - name: _chargement
+        description: "Journal du dernier chargement : lignes par objet et date de reference des donnees."

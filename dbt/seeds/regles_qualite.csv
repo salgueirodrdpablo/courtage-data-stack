@@ -1,0 +1,14 @@
+regle,criticite,ordre_criticite,seuil_pct,seuil_abs,libelle
+Q01,BLOQUANT,1,2.0,,Comptes sans aucun moyen de contact (3 niveaux)
+Q02,BLOQUANT,1,,0,"Polices en cours sans numéro de police, hors LaMal et LCA"
+Q03,BLOQUANT,1,,0,Polices sans compte rattaché
+Q05,CONFORMITE,2,1.0,,Comptes sans statut
+Q07,MAJEUR,3,0.5,,Doublons de comptes
+Q08,MAJEUR,3,1.0,,Polices sans statut
+Q09,MAJEUR,3,1.0,,Polices en cours sans compagnie
+Q11,MAJEUR,3,2.0,,Entreprises sans aucun contact rattaché
+Q12,MAJEUR,3,5.0,,"Comptes sans police, ni sur eux ni sur un compte lié (hors comptes en négociation)"
+Q16,MAJEUR,3,,0,Échéances ouvertes détenues par un utilisateur inactif
+Q17,MAJEUR,3,,0,Tâches portant une valeur de statut désactivée
+Q18,MAJEUR,3,5.0,,Clients du périmètre sans aucune échéance ouverte (hors Ne_pas_contacter)
+Q14,MINEUR,4,,0,Polices aux dates incohérentes

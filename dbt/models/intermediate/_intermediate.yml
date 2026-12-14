@@ -66,3 +66,22 @@ models:
         data_tests: [not_null]
       - name: compte_b
         data_tests: [not_null]
+  - name: int_compte_cle
+    description: "Cle de rapprochement des comptes reels pour Q07 (nom normalise, mail, NPA, naissance). = calc_compte_cle"
+    data_tests:
+      - meme_nombre_de_lignes:
+          arguments:
+            comparer_a: ref('int_compte_reel')
+    columns:
+      - name: Id
+        data_tests: [not_null, unique]
+  - name: int_compte_mot
+    description: "Un mot du nom normalise par ligne, sans particules ni formes juridiques. = calc_compte_mot"
+    data_tests:
+      - combinaison_unique:
+          arguments:
+            colonnes: ['Id', 'mot']
+  - name: int_paire_mail
+    description: "Paires de comptes partageant un e-mail, avec concordance des noms. = calc_paire_mail"
+  - name: int_q07_exclusion
+    description: "Paires jamais considerees comme doublons (comptes lies, R1, R2, R3). = calc_q07_exclusion"

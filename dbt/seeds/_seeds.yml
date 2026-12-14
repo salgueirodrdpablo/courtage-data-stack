@@ -1,0 +1,24 @@
+version: 2
+
+seeds:
+  - name: regles_qualite
+    description: >
+      Referentiel des 13 regles qualite : criticite, seuils, libelle.
+      Copie de la liste REGLES de scripts/quality_checks.py (portfolio).
+      seuil_abs prioritaire : alerte si anomalies > seuil_abs ; sinon alerte si % > seuil_pct.
+    config:
+      column_types:
+        regle: varchar
+        criticite: varchar
+        ordre_criticite: integer
+        seuil_pct: double
+        seuil_abs: integer
+        libelle: varchar
+    columns:
+      - name: regle
+        data_tests: [not_null, unique]
+      - name: criticite
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['BLOQUANT', 'CONFORMITE', 'MAJEUR', 'MINEUR']

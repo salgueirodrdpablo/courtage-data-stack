@@ -1,0 +1,38 @@
+version: 2
+
+models:
+  - name: mesure_qualite
+    description: "Mesure actuelle des 13 regles : anomalies, population, %, verdict. = quality_checks.executer()"
+    data_tests:
+      - meme_nombre_de_lignes:
+          arguments:
+            comparer_a: ref('regles_qualite')
+    columns:
+      - name: regle
+        data_tests:
+          - not_null
+          - unique
+          - relationships:
+              arguments:
+                to: ref('regles_qualite')
+                field: regle
+      - name: anomalies
+        data_tests: [not_null]
+      - name: population
+        data_tests: [not_null]
+      - name: verdict
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['OK', 'ALERTE']
+  - name: fait_qualite
+    description: "Historique en ajout : une ligne par regle et par execution. = table fait_qualite"
+    data_tests:
+      - combinaison_unique:
+          arguments:
+            colonnes: ['execution', 'regle']
+  - name: q07_doublons_resume
+    description: "Q07 : un compte par ligne avec son niveau d'indice le plus fort (compteur de la regle)."
+    columns:
+      - name: Id
+        data_tests: [not_null, unique]
